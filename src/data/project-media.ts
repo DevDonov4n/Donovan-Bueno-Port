@@ -17,5 +17,8 @@ export const projectMedia: Record<string, string[]> = {
     "fatec-caronas.png",
   ],
   "The Dev News": ["the-dev-news.png", "the-dev-news.gif"],
+  "Board de Tarefas": ["board-tarefas.png", "board-tarefas-gif.gif"],
+  "Landing Page DNC": ["landing-page.png", "landing-page.gif"],
+  "Portfólio Pessoal": ["portfolioWhite.png", "portfolioDark.png"],
 };
 
