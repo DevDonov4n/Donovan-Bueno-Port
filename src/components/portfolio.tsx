@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent, ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import type { FormEvent } from "react";
+import ProjectCarousel from "@/components/projects/project-carousel";
+import PolaroidTiltCard from "@/components/hero/polaroid-tilt-card";
+import Reveal from "@/components/shared/reveal";
 import {
   ArrowDown,
   ArrowDownRight,
@@ -17,8 +19,6 @@ import {
   Database,
   Workflow,
   ExternalLink,
-  ChevronLeft,
-  ChevronRight,
   Send,
   CheckCircle2,
   AlertCircle,
@@ -182,6 +182,30 @@ const copy = {
         repo: "https://github.com/DevDonov4n/RID-219930_Desafio2",
         mark: "DN",
       },
+      {
+        name: "Board de Tarefas",
+        category: "Aplicação web",
+        description: "Board de tarefas desenvolvido com HTML, CSS e JavaScript, explorando Local Storage, gerenciamento de estado e componentização.",
+        stack: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/DevDonov4n/RID-219930_Desafio3",
+        mark: "BT",
+      },
+      {
+        name: "Landing Page DNC",
+        category: "Front-end",
+        description: "Landing page institucional desenvolvida com HTML, CSS e JavaScript, com integração ao Sheet Monkey.",
+        stack: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/DevDonov4n/RID-219930_Desafio01",
+        mark: "LP",
+      },
+      {
+        name: "Portfólio Pessoal",
+        category: "Front-end",
+        description: "Versão anterior do meu portfólio, criada para apresentar minha trajetória, habilidades e projetos em desenvolvimento de software.",
+        stack: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
+        repo: "https://github.com/DevDonov4n/Donovan-Bueno-Port",
+        mark: "DB",
+      },
     ],
   },
   en: {
@@ -334,6 +358,30 @@ const copy = {
         repo: "https://github.com/DevDonov4n/RID-219930_Desafio2",
         mark: "DN",
       },
+      {
+        name: "Board de Tarefas",
+        category: "Web application",
+        description: "Task board built with HTML, CSS and JavaScript, exploring Local Storage, state management and componentization.",
+        stack: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/DevDonov4n/RID-219930_Desafio3",
+        mark: "BT",
+      },
+      {
+        name: "Landing Page DNC",
+        category: "Front-end",
+        description: "Institutional landing page built with HTML, CSS and JavaScript, integrated with Sheet Monkey.",
+        stack: ["HTML", "CSS", "JavaScript"],
+        repo: "https://github.com/DevDonov4n/RID-219930_Desafio01",
+        mark: "LP",
+      },
+      {
+        name: "Personal Portfolio",
+        category: "Front-end",
+        description: "Previous version of my portfolio, created to showcase my journey, skills and software development projects.",
+        stack: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
+        repo: "https://github.com/DevDonov4n/Donovan-Bueno-Port",
+        mark: "DB",
+      },
     ],
   },
 } as const;
@@ -429,170 +477,6 @@ const skills = [
     ],
   },
 ];
-
-const projectMedia: Record<string, string[]> = {
-  "JR Lingeries": [
-    "jr-lingeries.png",
-    "jr-lingeries-gif.gif",
-    "jr-lingeries-gif-2.gif",
-  ],
-  "Nails by Samara": [],
-  "Barber of Friends": [
-    "barberoffriends.png",
-    "home-barber.gif",
-    "agenda-sem-cadastro.gif",
-    "criar-conta-barber.gif",
-    "cliente-agenda.gif",
-    "adm-barber.gif",
-  ],
-  "FATEC Caronas": [
-    "fatec-caronas.png",
-  ],
-  "The Dev News": ["the-dev-news.png", "the-dev-news.gif"],
-};
-
-function ProjectCarousel({
-  project,
-  index,
-  featuredLabel,
-}: {
-  project: { name: string; mark: string; category: string; featured?: boolean };
-  index: number;
-  featuredLabel: string;
-}) {
-  const images = projectMedia[project.name] ?? [];
-  const [active, setActive] = useState(0);
-  const assetBase =
-    "https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/";
-  const change = (direction: number) =>
-    setActive(
-      (current) => (current + direction + images.length) % images.length,
-    );
-
-  return (
-    <div className="project-carousel">
-      {images.length > 0 ? (
-        <img
-          className="project-carousel-image"
-          src={assetBase + encodeURIComponent(images[active])}
-          alt={`Prévia ${active + 1} de ${project.name}`}
-          loading="lazy"
-        />
-      ) : (
-        <div className="project-visual project-visual-fallback">
-          <div className="project-visual-grid" />
-          <span className="project-mark">{project.mark}</span>
-        </div>
-      )}
-      <span className="project-category">{project.category}</span>
-      {project.featured && (
-        <span className="featured-label">{featuredLabel}</span>
-      )}
-      
-      {images.length > 1 && (
-        <>
-          <button
-            type="button"
-            className="project-carousel-arrow prev"
-            onClick={() => change(-1)}
-            aria-label={`Imagem anterior de ${project.name}`}
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            type="button"
-            className="project-carousel-arrow next"
-            onClick={() => change(1)}
-            aria-label={`Próxima imagem de ${project.name}`}
-          >
-            <ChevronRight size={18} />
-          </button>
-          <div
-            className="project-carousel-dots"
-            aria-label="Navegação das imagens"
-          >
-            {images.map((image, dotIndex) => (
-              <button
-                key={image}
-                type="button"
-                className={dotIndex === active ? "active" : ""}
-                onClick={() => setActive(dotIndex)}
-                aria-label={`Mostrar imagem ${dotIndex + 1}`}
-              />
-            ))}
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-function PolaroidTiltCard() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
-
-  return (
-    <div
-      className="polaroid-scene"
-      onMouseMove={(event) => {
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width;
-        const y = (event.clientY - bounds.top) / bounds.height;
-        setTilt({ x: (0.5 - y) * 13, y: (x - 0.5) * 16, active: true });
-      }}
-      onMouseLeave={() => setTilt({ x: 0, y: 0, active: false })}
-    >
-      <div
-        className="polaroid-card"
-        style={{
-          transform: `perspective(1100px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) rotateZ(-3deg) scale(${tilt.active ? 1.035 : 1})`,
-        }}
-      >
-        <div className="polaroid-photo">
-          <img
-            src="https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/donovanIcon.png"
-            alt="Donovan Bueno"
-            loading="eager"
-          />
-        </div>
-        <div className="polaroid-caption">
-          <strong>Donovan Bueno</strong>
-          <small>BUILD · LEARN · EVOLVE</small>
-        </div>
-        <span className="polaroid-shine" aria-hidden="true" />
-      </div>
-      <span className="polaroid-note">
-        A LITTLE BIT OF ME <i>✳</i>
-      </span>
-    </div>
-  );
-}
-
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{
-        duration: reduce ? 0 : 0.65,
-        delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 export default function Portfolio() {
   const [language, setLanguage] = useState<Language>("pt");
