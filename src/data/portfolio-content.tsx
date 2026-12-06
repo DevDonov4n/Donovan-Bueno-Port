@@ -169,14 +169,7 @@ export const copy = {
         repo: "https://github.com/DevDonov4n/RID-219930_Desafio01",
         mark: "LP",
       },
-      {
-        name: "Portfólio Pessoal",
-        category: "Front-end",
-        description: "Versão anterior do meu portfólio, criada para apresentar minha trajetória, habilidades e projetos em desenvolvimento de software.",
-        stack: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
-        repo: "https://github.com/DevDonov4n/Donovan-Bueno-Port",
-        mark: "DB",
-      },
+      
     ],
   },
   en: {
@@ -345,14 +338,7 @@ export const copy = {
         repo: "https://github.com/DevDonov4n/RID-219930_Desafio01",
         mark: "LP",
       },
-      {
-        name: "Personal Portfolio",
-        category: "Front-end",
-        description: "Previous version of my portfolio, created to showcase my journey, skills and software development projects.",
-        stack: ["React", "JavaScript", "TypeScript", "HTML", "CSS"],
-        repo: "https://github.com/DevDonov4n/Donovan-Bueno-Port",
-        mark: "DB",
-      },
+      
     ],
   },
 } as const;
