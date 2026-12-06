@@ -750,7 +750,9 @@ export default function Portfolio() {
               key={project.name}
               delay={(index % 2) * 0.08}
               className={
-                project.featured ? "project-card featured" : "project-card"
+                "featured" in project && project.featured
+                  ? "project-card featured"
+                  : "project-card"
               }
             >
               <article>
