@@ -1,7 +1,10 @@
 "use client";
+
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import nailsPreview from "@/assets/nails.png";
 import { projectMedia } from "@/data/project-media";
+
 export default function ProjectCarousel({
   project,
   index,
@@ -13,19 +16,24 @@ export default function ProjectCarousel({
 }) {
   const images = projectMedia[project.name] ?? [];
   const [active, setActive] = useState(0);
-  const assetBase =
-    "https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/";
   const change = (direction: number) =>
     setActive(
       (current) => (current + direction + images.length) % images.length,
     );
+
+  // Imagem do Nails é importada pelo próprio Next.js para garantir que
+  // o arquivo seja incluído no build, sem depender de uma URL do GitHub.
+  const imageSrc =
+    project.name === "Nails by Samara"
+      ? nailsPreview.src
+      : `https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/${encodeURIComponent(images[active] ?? "")}`;
 
   return (
     <div className="project-carousel">
       {images.length > 0 ? (
         <img
           className="project-carousel-image"
-          src={assetBase + encodeURIComponent(images[active])}
+          src={imageSrc}
           alt={`Prévia ${active + 1} de ${project.name}`}
           loading="lazy"
         />
@@ -39,7 +47,7 @@ export default function ProjectCarousel({
       {project.featured && (
         <span className="featured-label">{featuredLabel}</span>
       )}
-      
+
       {images.length > 1 && (
         <>
           <button
@@ -77,4 +85,3 @@ export default function ProjectCarousel({
     </div>
   );
 }
-
