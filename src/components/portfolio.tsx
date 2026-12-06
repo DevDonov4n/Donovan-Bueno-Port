@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Workflow, ExternalLink, Send, CheckCircle2, AlertCircle, Download, MapPin, BriefcaseBusiness, GraduationCap } from "lucide-react";
 
@@ -86,13 +87,26 @@ const copy = {
   }
 } as const;
 
+const certificates = [
+  { title: "Desenvolvedor Front-End", institution: "Escola DNC", date: "27/10/2026", file: "front-end.pdf" },
+  { title: "Nest e Next.js", institution: "Escola DNC", date: "26/11/2026", file: "NEST-NEXT.pdf" },
+  { title: "Integração de API REST com Nest.js", institution: "Escola DNC", date: "25/11/2026", file: "API-REST-NEST.pdf" },
+  { title: "Banco de dados: SQL e MongoDB", institution: "Escola DNC", date: "15/11/2026", file: "SQL-MONGO.pdf" },
+  { title: "Fundamentos de Node.js", institution: "Escola DNC", date: "27/10/2026", file: "node-js.pdf" },
+  { title: "React com TypeScript", institution: "Escola DNC", date: "15/09/2026", file: "reactTS.pdf" },
+  { title: "React", institution: "Escola DNC", date: "04/04/2026", file: "react.pdf" },
+  { title: "JavaScript Avançado", institution: "Escola DNC", date: "04/01/2026", file: "javascript-avancado.pdf" },
+  { title: "HTML e CSS", institution: "Escola DNC", date: "03/08/2025", file: "htmlcss.pdf" },
+  { title: "CAPACITA+: Construa com o Gemini", institution: "Google Cloud", date: "25/09/2026", file: "Certificado-Capacita.pdf" }
+];
+
 const skills = [
   { group: "FRONT-END", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML & CSS", "Motion"] },
   { group: "BACK-END & DATA", items: ["Node.js", "REST APIs", "SQL", "Prisma", "MySQL", "Turso"] },
   { group: "WORKFLOW", items: ["Git & GitHub", "Figma", "Vercel", "Agile", "Responsive Design", "UI/UX"] }
 ];
 
-function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduce ? 0 : 0.65, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
 }
@@ -104,14 +118,15 @@ export default function Portfolio() {
   const [result, setResult] = useState<"success" | "error" | "">("");
   const t = copy[language];
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const form = event.currentTarget;
     setSending(true); setResult("");
     try {
       const response = await fetch("/api/contact", { method: "POST", body: new FormData(event.currentTarget) });
       const data = await response.json();
       if (!response.ok || !data.success) throw new Error("Submission failed");
-      setResult("success"); event.currentTarget.reset();
+      setResult("success"); form.reset();
     } catch { setResult("error"); }
     finally { setSending(false); }
   }
@@ -125,7 +140,7 @@ export default function Portfolio() {
         </nav>
         <div className="header-actions">
           <button className="language-toggle" onClick={() => setLanguage(language === "pt" ? "en" : "pt")} aria-label="Change language">{language === "pt" ? "EN" : "PT"} <span>↗</span></button>
-          <a className="header-contact" href="#contato">{t.contactCta} <ArrowUpRight size={15} /></a>
+          <a className="header-contact" href="https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/curriculo.pdf" target="_blank" rel="noreferrer"><Download size={14} />{t.resume}</a>
           <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
@@ -177,6 +192,11 @@ export default function Portfolio() {
       <section className="skills section-shell section-pad">
         <Reveal><div className="section-heading"><div><p className="eyebrow">{t.skillsLabel}</p><h2 className="section-title">{t.skillsTitle}</h2></div><Layers3 className="heading-icon" /></div></Reveal>
         <div className="skills-grid">{skills.map((group, index) => <Reveal key={group.group} delay={index * 0.08}><article className="skill-group"><span className="skill-icon">{index === 0 ? <Code2 /> : index === 1 ? <Database /> : <Workflow />}</span><h3>{group.group}</h3><div className="skill-tags">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div></article></Reveal>)}</div>
+      </section>
+
+      <section className="certificates section-shell section-pad">
+        <Reveal><div className="section-heading"><div><p className="eyebrow">{language === "pt" ? "FORMAÇÃO COMPLEMENTAR" : "ADDITIONAL TRAINING"}</p><h2 className="section-title">{language === "pt" ? "Certificados" : "Certificates"}</h2></div><span className="section-index">03 / 05</span></div></Reveal>
+        <div className="certificates-grid">{certificates.map((certificate, index) => <Reveal key={certificate.file} delay={(index % 3) * 0.05}><a className="certificate-item" href={`https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/public/Certificados/${certificate.file}`} target="_blank" rel="noreferrer"><span className="certificate-icon"><GraduationCap size={19} /></span><span><strong>{certificate.title}</strong><small>{certificate.institution} · {certificate.date}</small></span><ArrowUpRight size={16} /></a></Reveal>)}</div>
       </section>
 
       <section className="projects section-shell section-pad" id="projetos">
