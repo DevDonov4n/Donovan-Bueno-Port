@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Workflow, ExternalLink, Send, CheckCircle2, AlertCircle, Download, MapPin, BriefcaseBusiness, GraduationCap } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Workflow, ExternalLink, ChevronLeft, ChevronRight, Send, CheckCircle2, AlertCircle, Download, MapPin, BriefcaseBusiness, GraduationCap } from "lucide-react";
 
 type Language = "pt" | "en";
 
@@ -106,6 +106,55 @@ const skills = [
   { group: "WORKFLOW", items: ["Git & GitHub", "Figma", "Vercel", "Agile", "Responsive Design", "UI/UX"] }
 ];
 
+
+const projectMedia: Record<string, string[]> = {
+  "JR Lingeries": [
+    "jr-lingeries.png",
+    "jr-lingeries-gif.gif",
+    "jr-lingeries-gif-2.gif",
+  ],
+  "Nails by Samara": [],
+  "Barber of Friends": [
+    "barberoffriends.png",
+    "home-barber.gif",
+    "agenda-sem-cadastro.gif",
+    "criar-conta-barber.gif",
+    "cliente-agenda.gif",
+    "adm-barber.gif",
+  ],
+  "FATEC Caronas": [],
+  "The Dev News": ["the-dev-news.png", "the-dev-news.gif"],
+};
+
+function ProjectCarousel({ project, index, featuredLabel }: { project: { name: string; mark: string; category: string; featured?: boolean }; index: number; featuredLabel: string }) {
+  const images = projectMedia[project.name] ?? [];
+  const [active, setActive] = useState(0);
+  const assetBase = "https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/src/assets/";
+  const change = (direction: number) => setActive((current) => (current + direction + images.length) % images.length);
+
+  return (
+    <div className="project-carousel">
+      {images.length > 0 ? (
+        <img className="project-carousel-image" src={assetBase + encodeURIComponent(images[active])} alt={`Prévia ${active + 1} de ${project.name}`} loading="lazy" />
+      ) : (
+        <div className="project-visual project-visual-fallback"><div className="project-visual-grid" /><span className="project-mark">{project.mark}</span></div>
+      )}
+      <span className="project-category">{project.category}</span>
+      {project.featured && <span className="featured-label">{featuredLabel}</span>}
+      <span className="project-count">{String(index + 1).padStart(2, "0")} / 0{5}</span>
+      {images.length > 1 && (
+        <>
+          <button type="button" className="project-carousel-arrow prev" onClick={() => change(-1)} aria-label={`Imagem anterior de ${project.name}`}><ChevronLeft size={18} /></button>
+          <button type="button" className="project-carousel-arrow next" onClick={() => change(1)} aria-label={`Próxima imagem de ${project.name}`}><ChevronRight size={18} /></button>
+          <div className="project-carousel-dots" aria-label="Navegação das imagens">
+            {images.map((image, dotIndex) => <button key={image} type="button" className={dotIndex === active ? "active" : ""} onClick={() => setActive(dotIndex)} aria-label={`Mostrar imagem ${dotIndex + 1}`} />)}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
   return <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: reduce ? 0 : 0.65, delay, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>;
@@ -194,17 +243,19 @@ export default function Portfolio() {
         <div className="skills-grid">{skills.map((group, index) => <Reveal key={group.group} delay={index * 0.08}><article className="skill-group"><span className="skill-icon">{index === 0 ? <Code2 /> : index === 1 ? <Database /> : <Workflow />}</span><h3>{group.group}</h3><div className="skill-tags">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div></article></Reveal>)}</div>
       </section>
 
-      <section className="certificates section-shell section-pad">
-        <Reveal><div className="section-heading"><div><p className="eyebrow">{language === "pt" ? "FORMAÇÃO COMPLEMENTAR" : "ADDITIONAL TRAINING"}</p><h2 className="section-title">{language === "pt" ? "Certificados" : "Certificates"}</h2></div><span className="section-index">03 / 05</span></div></Reveal>
-        <div className="certificates-grid">{certificates.map((certificate, index) => <Reveal key={certificate.file} delay={(index % 3) * 0.05}><a className="certificate-item" href={`https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/public/Certificados/${certificate.file}`} target="_blank" rel="noreferrer"><span className="certificate-icon"><GraduationCap size={19} /></span><span><strong>{certificate.title}</strong><small>{certificate.institution} · {certificate.date}</small></span><ArrowUpRight size={16} /></a></Reveal>)}</div>
-      </section>
+
 
       <section className="projects section-shell section-pad" id="projetos">
         <Reveal><div className="section-heading"><div><p className="eyebrow">{t.projectsLabel}</p><h2 className="section-title">{t.projectsTitle}</h2><p className="section-description">{t.projectsText}</p></div><span className="section-index">04 / 05</span></div></Reveal>
         <div className="projects-grid">{t.projects.map((project, index) => <Reveal key={project.name} delay={(index % 2) * 0.08} className={project.featured ? "project-card featured" : "project-card"}><article>
-          <div className="project-visual"><div className="project-visual-grid" /><span className="project-mark">{project.mark}</span><span className="project-category">{project.category}</span>{project.featured && <span className="featured-label">{t.featured}</span>}<span className="project-count">0{index + 1} / 0{t.projects.length}</span></div>
+          <ProjectCarousel project={project} index={index} featuredLabel={t.featured} />
           <div className="project-body"><div className="project-title-row"><h3>{project.name}</h3><ArrowUpRight size={18} /></div><p>{project.description}</p><div className="project-stack">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div><div className="project-actions"><a href={project.repo} target="_blank" rel="noreferrer"><Github size={15} />{t.source}</a>{"live" in project && project.live && <a href={project.live} target="_blank" rel="noreferrer">{t.live}<ExternalLink size={14} /></a>}</div></div>
         </article></Reveal>)}</div>
+      </section>
+
+      <section className="certificates section-shell section-pad">
+        <Reveal><div className="section-heading"><div><p className="eyebrow">{language === "pt" ? "FORMAÇÃO COMPLEMENTAR" : "ADDITIONAL TRAINING"}</p><h2 className="section-title">{language === "pt" ? "Certificados" : "Certificates"}</h2></div><span className="section-index">05 / 06</span></div></Reveal>
+        <div className="certificates-grid">{certificates.map((certificate, index) => <Reveal key={certificate.file} delay={(index % 3) * 0.05}><a className="certificate-item" href={`https://raw.githubusercontent.com/DevDonov4n/Donovan-Bueno-Port/feature/portfolio-nextjs-v2/public/Certificados/${certificate.file}`} target="_blank" rel="noreferrer"><span className="certificate-icon"><GraduationCap size={19} /></span><span><strong>{certificate.title}</strong><small>{certificate.institution} · {certificate.date}</small></span><ArrowUpRight size={16} /></a></Reveal>)}</div>
       </section>
 
       <section className="contact section-shell section-pad" id="contato">
