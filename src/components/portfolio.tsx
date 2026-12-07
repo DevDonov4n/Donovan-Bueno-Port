@@ -898,11 +898,8 @@ export default function Portfolio() {
 
       <footer className="site-footer section-shell">
         <a className="brand" href="#inicio">
-          <span className="brand-mark">
-            d<span>.</span>
-          </span>
           <span>
-            DONOVAN BUENO<small>SOFTWARE DEVELOPER</small>
+            DONOVAN BUENO<small>SOFTWARE ENGINEER</small>
           </span>
         </a>
         <p>
